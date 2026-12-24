@@ -1,28 +1,45 @@
-# Honicknowle Pharmacy - NHS 111 Automation
+# Pharmacy 111 - NHS Referral Assistant
 
-This tool automates NHS 111 referrals for Earwax, Itchy Skin, Constipation, and Emergency Prescriptions.
+Desktop helper used by pharmacy staff to complete NHS 111 pharmacy referrals.
 
-## 1. First Time Setup (Do this once)
+Currently enabled pathway: **Emergency Prescription**.
+Earwax, Itchy Skin and Constipation scripts are still in the repo but are hidden in the GUI for now.
 
-1.  **Install Python**
-    *   Ensure Python is installed on the computer.
+## Pharmacies included
 
-2.  **Open Terminal**
-    *   Open PowerShell or Command Prompt in this folder.
+| Pharmacy | Address | Postcode | Phone |
+| --- | --- | --- | --- |
+| Cattedown Pharmacy | 4B & 4C Cattedown Road, Plymouth | PL4 0AY | 01752 427737 |
+| Honicknowle Pharmacy | 8 Honicknowle Green, Plymouth | PL5 3PY | 01752 773335 |
+| Barton Hill Pharmacy | The Barton Surgery, Barton Terrace, Dawlish | EX7 9QH | 01626 863228 |
 
-3.  **Install Requirements**
-    *   Type the following command and press Enter:
-        ```powershell
-        pip install -r requirements.txt
-        ```
+Pick a pharmacy from the dropdown at the top of the window. The last pharmacy used on a PC is remembered in `%LOCALAPPDATA%\Pharmacy111\branch.txt`.
 
-4.  **Install Browser**
-    *   Type the following command and press Enter:
-        ```powershell
-        playwright install chromium
-        ```
+The selected pharmacy is matched on the NHS service list by name + postcode rather than a fixed NHS service ID, so no per-branch IDs need maintaining.
 
-## 2. How to Run
+## Browser
 
-1.  Double-click **`launch_gui.bat`** to start the program.
-2.  Select the pathway and fill in patient details.
+The app uses the Google Chrome already installed on the PC (falling back to Microsoft Edge). No browser is bundled or downloaded.
+
+## Running from source (development)
+
+1. Run `setup.bat` once to create `.venv` and install `playwright`.
+2. Run `launch_gui.bat`.
+
+## Portable app build (planned)
+
+The folder-based portable build (`Pharmacy111.exe` + runtime folder) will be produced with PyInstaller so managers can extract a folder and double-click the exe, with no Python installation needed. Updates = replace the folder; the remembered pharmacy in `%LOCALAPPDATA%\Pharmacy111\` is kept.
+
+## Files
+
+- `111_Triage_gui.py` - Desktop window (Tkinter)
+- `nhs_config.py` - Bundled pharmacy list and local "last used pharmacy" setting
+- `nhs_automation.py` - Shared Playwright browser session and page helpers
+- `playwrightES_automated.py` - Emergency Prescription pathway
+- `playwrightearwax_automated.py`, `playwrightitchyskin_automated.py`, `playwrightconstipation_automated.py` - Future pathways (not shown in GUI yet)
+- `setup.bat`, `launch_gui.bat` - Development setup and launcher
+- `itchyskinmale.py`, `itchyskinfemale.py` - Old recorded scripts, unused
+
+## Troubleshooting
+
+Errors are logged with full details to `%LOCALAPPDATA%\Pharmacy111\errors.log`.

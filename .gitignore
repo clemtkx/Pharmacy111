@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+automation_errors.log
+build/
+dist/
+*.spec
+Pharmacy111-source.zip
