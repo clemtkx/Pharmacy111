@@ -21,6 +21,23 @@ The selected pharmacy is matched on the NHS service list by name + postcode rath
 
 The app uses the Google Chrome already installed on the PC (falling back to Microsoft Edge). No browser is bundled or downloaded.
 
+## Getting started on another PC (from GitHub)
+
+Requires Python 3 (python.org installer, with Tkinter) and Google Chrome or Microsoft Edge.
+
+**Option A - with Git:**
+
+```powershell
+git clone https://github.com/clemtkx/111HONPlayWright.git
+cd 111HONPlayWright
+setup.bat
+launch_gui.bat
+```
+
+**Option B - without Git:** on the GitHub page click **Code -> Download ZIP**, extract it, then run `setup.bat` once and double-click `launch_gui.bat`.
+
+`setup.bat` creates `.venv` and installs the `playwright` package (one-time, needs internet). `launch_gui.bat` starts the app.
+
 ## Running from source (development)
 
 1. Run `setup.bat` once to create `.venv` and install `playwright`.
