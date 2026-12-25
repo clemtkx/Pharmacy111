@@ -19,22 +19,12 @@ from nhs_config import (
     save_last_pharmacy_code,
 )
 from playwrightES_automated import run_with_params as run_emergency_prescription
-from playwrightearwax_automated import run_with_params as run_earwax
-from playwrightitchyskin_automated import run_with_params as run_itchy_skin
 
 
-# Enabled pathways. Constipation can be added here later once tested.
+# Enabled pathways. Earwax, Itchy Skin and Constipation scripts remain in the
+# repo but are hidden while NHS 111 online does not offer a pharmacy referral
+# for them.
 PATHWAYS = {
-    "earwax": {
-        "title": "Earwax",
-        "runner": run_earwax,
-        "confirm": "Proceed with EARWAX referral submission?",
-    },
-    "itchyskin": {
-        "title": "Itchy Skin",
-        "runner": run_itchy_skin,
-        "confirm": "Proceed with ITCHY SKIN referral submission?",
-    },
     "emergency": {
         "title": "Emergency Prescription",
         "runner": run_emergency_prescription,
@@ -256,18 +246,6 @@ class Pharmacy111GUI:
         button_frame.grid(row=row, column=0, columnspan=2, pady=(20, 0), sticky=(tk.W, tk.E))
 
         self._add_action_button(button_frame, "Clear", self.clear_fields, "#95A5A6")
-        self._add_action_button(
-            button_frame,
-            "Earwax",
-            lambda: self.submit("earwax"),
-            "#16A085",
-        )
-        self._add_action_button(
-            button_frame,
-            "Itchy Skin",
-            lambda: self.submit("itchyskin"),
-            "#E67E22",
-        )
         self._add_action_button(
             button_frame,
             "💊 Emergency Prescription",
