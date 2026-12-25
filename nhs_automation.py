@@ -73,9 +73,25 @@ class AutomationSession:
         self._kept = True
 
     def __exit__(self, exc_type, exc, tb):
+        if exc_type is not None and not self._kept:
+            self._save_error_screenshot()
         if not self._kept:
             self.close()
         return False
+
+    def _save_error_screenshot(self):
+        """Save the page where the automation stopped, to help diagnose errors."""
+        if self.page is None:
+            return
+        try:
+            from nhs_config import SETTINGS_DIR
+
+            SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
+            self.page.screenshot(
+                path=str(SETTINGS_DIR / "last_error.png"), full_page=True
+            )
+        except Exception:
+            pass
 
     def close(self):
         self._kept = False
