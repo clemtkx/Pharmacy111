@@ -43,9 +43,14 @@ launch_gui.bat
 1. Run `setup.bat` once to create `.venv` and install `playwright`.
 2. Run `launch_gui.bat`.
 
-## Portable app build (planned)
+## Portable app build (Pharmacy111.exe)
 
-The folder-based portable build (`Pharmacy111.exe` + runtime folder) will be produced with PyInstaller so managers can extract a folder and double-click the exe, with no Python installation needed. Updates = replace the folder; the remembered pharmacy in `%LOCALAPPDATA%\Pharmacy111\` is kept.
+Run `build_portable.bat` on a development PC. It uses PyInstaller to produce:
+
+- `dist\Pharmacy111\Pharmacy111.exe` plus the `_internal` runtime folder
+- `dist\Pharmacy111-Portable.zip` to hand to managers
+
+Managers extract the zip and double-click `Pharmacy111.exe` - no Python installation needed. Updating = replace the folder; the remembered pharmacy in `%LOCALAPPDATA%\Pharmacy111\` is kept. Playwright's Node driver is bundled, but the browser is still the installed Chrome/Edge.
 
 ## Files
 
@@ -55,6 +60,7 @@ The folder-based portable build (`Pharmacy111.exe` + runtime folder) will be pro
 - `playwrightES_automated.py` - Emergency Prescription pathway
 - `playwrightearwax_automated.py`, `playwrightitchyskin_automated.py`, `playwrightconstipation_automated.py` - Future pathways (not shown in GUI yet)
 - `setup.bat`, `launch_gui.bat` - Development setup and launcher
+- `build_portable.bat`, `portable_README.txt` - Build the portable `Pharmacy111.exe` folder/zip and its staff README
 - `itchyskinmale.py`, `itchyskinfemale.py` - Old recorded scripts, unused
 
 ## Troubleshooting
