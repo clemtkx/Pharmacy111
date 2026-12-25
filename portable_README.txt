@@ -38,4 +38,5 @@ No Python installation is needed.
 Troubleshooting
 ---------------
 If an automation fails, the full error details are saved to
-%LOCALAPPDATA%\Pharmacy111\errors.log
+%LOCALAPPDATA%\Pharmacy111\errors.log and a screenshot of the page where it
+stopped is saved as %LOCALAPPDATA%\Pharmacy111\last_error.png

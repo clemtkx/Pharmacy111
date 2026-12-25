@@ -69,4 +69,4 @@ Managers extract the zip and double-click `Pharmacy111.exe` - no Python installa
 
 ## Troubleshooting
 
-Errors are logged with full details to `%LOCALAPPDATA%\Pharmacy111\errors.log`.
+Errors are logged with full details to `%LOCALAPPDATA%\Pharmacy111\errors.log`. When an automation stops early on an unexpected NHS page, a screenshot of that page is saved as `%LOCALAPPDATA%\Pharmacy111\last_error.png`.
