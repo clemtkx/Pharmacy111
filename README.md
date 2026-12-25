@@ -121,10 +121,11 @@ The build uses `portable_README.txt` as the staff `README.txt`. `.venv\`,
    git commit -m "Describe the change"
    git push
    ```
-4. Create the GitHub release with the zip attached (one-time `gh auth login`
-   needed):
+4. Copy the zip to a versioned name and create the GitHub release with it
+   attached (one-time `gh auth login` needed):
    ```powershell
-   gh release create v1.1 "dist\Pharmacy111-Portable.zip#Pharmacy111-v1.1.zip" --title "Pharmacy 111 v1.1" --notes "What changed"
+   Copy-Item dist\Pharmacy111-Portable.zip dist\Pharmacy111-v1.1.zip
+   gh release create v1.1 "dist\Pharmacy111-v1.1.zip" --title "Pharmacy 111 v1.1" --notes "What changed"
    ```
 
 Managers always use **https://github.com/clemtkx/Pharmacy111/releases/latest**,
