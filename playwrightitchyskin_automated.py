@@ -8,28 +8,26 @@ from nhs_automation import (
 )
 
 
-def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age, home_postcode):
+def run_with_params(pharmacy, forename, surname, gender, dob_day, dob_month, dob_year, age, home_postcode):
     """
-    Automated itchy skin pathway for NHS 111.
-    Handles both Male and Female pathways (Female has 1 extra pregnancy question at step 28).
+    Run the NHS 111 Itchy Skin pathway automation for the selected pharmacy.
+
+    Handles both Male and Female pathways (Female has 1 extra pregnancy question).
     """
     with AutomationSession() as session:
         page = session.page
-        config = session.config
         is_female = str(gender).strip().lower().startswith("f")
 
-        print("🚀 Starting NHS 111 Itchy Skin pathway automation...")
-        print(f"👤 Patient: {forename} {surname}, Gender: {gender}, Age: {age}")
-
-        # ==================== START TRIAGE ====================
-        start_triage(page, config, age, gender)
+        # ==================== TRIAGE START ====================
+        start_triage(page, pharmacy, age, gender)
 
         # ==================== CATEGORY SELECTION ====================
         page.get_by_role("link", name="Skin, hair and nails").click()
         page.get_by_role("link", name="Any problem affecting the skin").click()
 
         # ==================== CONSENT ====================
-        page.get_by_role("button", name="I understand").click()
+        # "Before you start" page: click "I understand"
+        next_step(page)
 
         # ==================== TRIAGE QUESTIONS ====================
         # Chest skin - I cannot check
@@ -112,7 +110,7 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
         page.locator('[data-test-id="answer-2"]').click()
         next_step(page)
 
-        # ⚠️ CRITICAL: GENDER-SPECIFIC STEP - Only for Female
+        # GENDER-SPECIFIC STEP - Only for Female
         if is_female:
             # Chance you're pregnant - No
             page.locator('[data-test-id="answer-2"]').click()
@@ -152,12 +150,13 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
 
         # ==================== PHARMACY REFERRAL ====================
         page.locator('[data-test-id="CPCS-refer-link"]').click()
-        select_pharmacy_service(page, config, "pharmacy_service_id")
+        # Find the chosen pharmacy in the NHS list by name + postcode.
+        select_pharmacy_service(page, pharmacy)
 
         # ==================== REFERRAL FORM ====================
         complete_referral_details(
             page,
-            config,
+            pharmacy,
             forename=forename,
             surname=surname,
             dob_day=dob_day,
@@ -166,13 +165,15 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
             home_postcode=home_postcode,
         )
 
-        finish_session(session, "Itchy Skin referral completed successfully!")
+        finish_session(session, f"Itchy Skin referral completed for {pharmacy['name']}!")
 
 
 if __name__ == "__main__":
-    # Example usage when run directly - test both genders
-    print("Testing with Male patient...")
+    from nhs_config import get_pharmacy
+
+    # Example usage
     run_with_params(
+        pharmacy=get_pharmacy("FTF40"),
         forename="Isaac",
         surname="Newton",
         gender="Male",
@@ -181,15 +182,4 @@ if __name__ == "__main__":
         dob_year="1981",
         age=44,
         home_postcode="pl52sr",
-    )
-    print("\nTesting with Female patient...")
-    run_with_params(
-        forename="Jane",
-        surname="Doe",
-        gender="Female",
-        dob_day="15",
-        dob_month="8",
-        dob_year="1978",
-        age=45,
-        home_postcode="pl53py",
     )

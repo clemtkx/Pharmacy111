@@ -2,8 +2,10 @@
 
 Desktop helper used by pharmacy staff to complete NHS 111 pharmacy referrals.
 
-Currently enabled pathway: **Emergency Prescription**.
-Earwax, Itchy Skin and Constipation scripts are still in the repo but are hidden in the GUI for now.
+Currently enabled pathways: **Emergency Prescription**, **Earwax** and **Itchy Skin**.
+The Constipation script is still in the repo but is hidden in the GUI for now.
+
+Earwax and Itchy Skin automate the pharmacy (CPCS) referral route for the standard "no red-flag symptoms" answers. As with Emergency Prescription, the automation fills the form through to the NHS review page and leaves the browser open for staff to check and submit.
 
 ## Pharmacies included
 
@@ -58,7 +60,9 @@ Managers extract the zip and double-click `Pharmacy111.exe` - no Python installa
 - `nhs_config.py` - Bundled pharmacy list and local "last used pharmacy" setting
 - `nhs_automation.py` - Shared Playwright browser session and page helpers
 - `playwrightES_automated.py` - Emergency Prescription pathway
-- `playwrightearwax_automated.py`, `playwrightitchyskin_automated.py`, `playwrightconstipation_automated.py` - Future pathways (not shown in GUI yet)
+- `playwrightearwax_automated.py` - Earwax pathway
+- `playwrightitchyskin_automated.py` - Itchy Skin pathway
+- `playwrightconstipation_automated.py` - Future pathway (not shown in GUI yet)
 - `setup.bat`, `launch_gui.bat` - Development setup and launcher
 - `build_portable.bat`, `portable_README.txt` - Build the portable `Pharmacy111.exe` folder/zip and its staff README
 - `itchyskinmale.py`, `itchyskinfemale.py` - Old recorded scripts, unused

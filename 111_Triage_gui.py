@@ -19,11 +19,22 @@ from nhs_config import (
     save_last_pharmacy_code,
 )
 from playwrightES_automated import run_with_params as run_emergency_prescription
+from playwrightearwax_automated import run_with_params as run_earwax
+from playwrightitchyskin_automated import run_with_params as run_itchy_skin
 
 
-# Only the Emergency Prescription pathway is enabled for now. Future pathways
-# can be added here and as extra buttons in the main window.
+# Enabled pathways. Constipation can be added here later once tested.
 PATHWAYS = {
+    "earwax": {
+        "title": "Earwax",
+        "runner": run_earwax,
+        "confirm": "Proceed with EARWAX referral submission?",
+    },
+    "itchyskin": {
+        "title": "Itchy Skin",
+        "runner": run_itchy_skin,
+        "confirm": "Proceed with ITCHY SKIN referral submission?",
+    },
     "emergency": {
         "title": "Emergency Prescription",
         "runner": run_emergency_prescription,
@@ -245,6 +256,18 @@ class Pharmacy111GUI:
         button_frame.grid(row=row, column=0, columnspan=2, pady=(20, 0), sticky=(tk.W, tk.E))
 
         self._add_action_button(button_frame, "Clear", self.clear_fields, "#95A5A6")
+        self._add_action_button(
+            button_frame,
+            "Earwax",
+            lambda: self.submit("earwax"),
+            "#16A085",
+        )
+        self._add_action_button(
+            button_frame,
+            "Itchy Skin",
+            lambda: self.submit("itchyskin"),
+            "#E67E22",
+        )
         self._add_action_button(
             button_frame,
             "💊 Emergency Prescription",
@@ -508,7 +531,7 @@ class Pharmacy111GUI:
             self._log_error(pathway, traceback.format_exc())
 
         if error_message is None:
-            self.root.after(0, self._on_success, pharmacy)
+            self.root.after(0, self._on_success, info["title"], pharmacy)
         else:
             self.root.after(0, self._on_error, error_message)
         self.root.after(0, self._on_finished)
@@ -523,12 +546,12 @@ class Pharmacy111GUI:
         except OSError:
             pass
 
-    def _on_success(self, pharmacy):
+    def _on_success(self, title, pharmacy):
         self.hide_progress()
         name = pharmacy["name"] if pharmacy else "the selected pharmacy"
         messagebox.showinfo(
             "Success",
-            f"NHS Emergency Prescription form completed successfully for {name}!\n\n"
+            f"NHS {title} form completed successfully for {name}!\n\n"
             "Review the browser window and close it when you are done.",
         )
 

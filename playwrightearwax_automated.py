@@ -8,11 +8,12 @@ from nhs_automation import (
 )
 
 
-def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age, home_postcode):
+def run_with_params(pharmacy, forename, surname, gender, dob_day, dob_month, dob_year, age, home_postcode):
     """
-    Run the NHS 111 Earwax triage automation with provided parameters.
+    Run the NHS 111 Earwax pathway automation for the selected pharmacy.
 
     Args:
+        pharmacy: Pharmacy record (name, address, town, postcode, phone)
         forename: Patient's first name
         surname: Patient's last name
         gender: "Male" or "Female"
@@ -24,77 +25,68 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
     """
     with AutomationSession() as session:
         page = session.page
-        config = session.config
 
-        # ==================== INITIAL NAVIGATION ====================
-        start_triage(page, config, age, gender)
+        # ==================== TRIAGE START ====================
+        start_triage(page, pharmacy, age, gender)
 
         # ==================== CATEGORY SELECTION ====================
         page.get_by_role("link", name="Head, face and neck").click()
         page.get_by_role("link", name="Fluid or wax coming from the").click()
 
         # ==================== CONSENT ====================
-        page.get_by_role("button", name="I understand").click()
+        # "Before you start" page: click "I understand"
+        next_step(page)
 
         # ==================== TRIAGE QUESTIONS ====================
         # Question 1: Answer "No" (answer-1)
         page.locator('[data-test-id="answer-1"]').click()
-        page.get_by_role("radio", name="No", exact=True).check()
         next_step(page)
 
         # Question 2: Answer "No" (answer-2)
         page.locator('[data-test-id="answer-2"]').click()
-        page.locator('[data-test-id="answer-2"]').check()
         next_step(page)
 
         # Question 3: Answer "I'm not sure" (answer-1)
         page.locator('[data-test-id="answer-1"]').click()
-        page.get_by_role("radio", name="I'm not sure").check()
         next_step(page)
 
         # Question 4: Answer "No" (answer-2)
         page.locator('[data-test-id="answer-2"]').click()
-        page.locator('[data-test-id="answer-2"]').check()
         next_step(page)
 
         # Question 5: Answer "No" (answer-2)
         page.locator('[data-test-id="answer-2"]').click()
-        page.locator('[data-test-id="answer-2"]').check()
         next_step(page)
 
         # Question 6: Answer "No" (answer-2)
         page.locator('[data-test-id="answer-2"]').click()
-        page.locator('[data-test-id="answer-2"]').check()
         next_step(page)
 
         # Question 7: Answer "No" (answer-2)
         page.locator('[data-test-id="answer-2"]').click()
-        page.locator('[data-test-id="answer-2"]').check()
         next_step(page)
 
         # Question 8: Answer "No" (answer-3)
         page.locator('[data-test-id="answer-3"]').click()
-        page.locator('[data-test-id="answer-3"]').check()
         next_step(page)
 
         # Question 9: Answer "No" (answer-2)
         page.locator('[data-test-id="answer-2"]').click()
-        page.locator('[data-test-id="answer-2"]').check()
         next_step(page)
 
         # Question 10: Answer "No" (answer-2)
         page.locator('[data-test-id="answer-2"]').click()
-        page.locator('[data-test-id="answer-2"]').check()
         next_step(page)
 
         # ==================== PHARMACY REFERRAL ====================
         page.locator('[data-test-id="CPCS-refer-link"]').click()
-        select_pharmacy_service(page, config, "pharmacy_service_id")
+        # Find the chosen pharmacy in the NHS list by name + postcode.
+        select_pharmacy_service(page, pharmacy)
 
         # ==================== REFERRAL FORM ====================
         complete_referral_details(
             page,
-            config,
+            pharmacy,
             forename=forename,
             surname=surname,
             dob_day=dob_day,
@@ -103,12 +95,15 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
             home_postcode=home_postcode,
         )
 
-        finish_session(session, "Earwax referral completed successfully!")
+        finish_session(session, f"Earwax referral completed for {pharmacy['name']}!")
 
 
 if __name__ == "__main__":
+    from nhs_config import get_pharmacy
+
     # Example usage
     run_with_params(
+        pharmacy=get_pharmacy("FTF40"),
         forename="isaac",
         surname="newton",
         gender="Male",
